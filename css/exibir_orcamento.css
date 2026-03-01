@@ -1,0 +1,163 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+
+.orcamento-detalhe-wrapper {
+    padding: 20px;
+    background: #f3f9f5;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.orcamento-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.orcamento-header h1 {
+    font-size: 22px;
+    color: #1b5e20;
+}
+
+.btn-voltar {
+    text-decoration: none;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+/* FORM */
+.card-form {
+    background: #fff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.card-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-form input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.card-form button {
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ITENS */
+.lista-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-item {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.card-item.pago {
+    border-left: 6px solid #2e7d32;
+}
+
+.card-item.pendente {
+    border-left: 6px solid #f9a825;
+}
+
+.item-topo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.valor {
+    font-weight: bold;
+}
+
+.item-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-status {
+    background: #e8f5e9;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-excluir {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #c62828;
+}
+
+/* RESUMO */
+.resumo-card {
+    margin-top: 30px;
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+}
+
+/* DESKTOP */
+@media (min-width: 900px) {
+
+    .orcamento-detalhe-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-form,
+    .lista-itens,
+    .resumo-card {
+        width: 100%;
+        max-width: 650px;
+    }
+}

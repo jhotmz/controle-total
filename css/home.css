@@ -1,0 +1,648 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+a{
+  text-decoration: none;
+  color: black;
+}
+
+/* NAV */
+
+/* ===== MOBILE TOGGLE ===== */
+.menu-toggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #2979ff;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* ===== SIDEBAR ===== */
+/* ===== SIDEBAR ===== */
+.sidebar {
+    position: fixed;
+    inset: 0  auto 0 0;           /* top right bottom left */
+    width: 260px;
+    max-width: 80vw;              /* evita tomar tela inteira em celulares muito estreitos */
+    height: 100vh;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;             /* ← aqui está a correção principal */
+    -webkit-overflow-scrolling: touch; /* scroll mais suave no iOS */
+}
+
+.sidebar.active {
+    transform: translateX(0);
+}
+
+/* LOGO */
+.logo {
+    flex-shrink: 0;   /* não deixa encolher */
+    margin-bottom: 2rem;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #2979ff;
+}
+
+.logo span {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* LINKS */
+.menu-links {
+    flex-grow: 1;              /* ocupa o espaço disponível */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.menu-links a:hover,
+.menu-links a.active {
+    background: #f0f4ff;
+    color: #2979ff;
+}
+
+/* FOOTER */
+.menu-footer {
+    flex-shrink: 0;           /* não encolhe */
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+    margin-top: auto;         /* joga pro final, mas respeitando o espaço */
+}
+
+.logout {
+    color: #f44336;
+    font-weight: bold;
+    display: block;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.logout:hover {
+    background: #ffebee;
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 900px) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .sidebar {
+        transform: translateX(0);
+        position: fixed;
+        width: 250px;
+    }
+
+    body {
+        margin-left: 250px;
+    }
+
+    main {
+        margin-left: 250px;   /* caso tenha um <main>, ajuda */
+    }
+}
+
+/* NAVEGAÇÃO DOS MESES */
+.seta-direita:hover, .seta-esquerda:hover{
+   color: #244F26;
+   font-weight: 800;
+}
+
+
+/* CONTEÚDO PRINCIPAL */
+section {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* TÍTULOS */
+section h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: #065f46;
+}
+
+/* CAIXA DO MÊS */
+.caixa-mes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1rem;
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.caixa-mes p {
+  font-weight: 600;
+}
+
+/* LINKS DE NAVEGAÇÃO DE MÊS */
+section>a {
+  display: inline-block;
+  margin: 8px 10px 20px 0;
+  color: #10b981;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+section>a:hover {
+  text-decoration: underline;
+}
+
+/* INFO GASTOS */
+.info-gastos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.info-gastos>div {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.info-gastos h3 {
+  font-size: 16px;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.info-gastos p {
+  font-size: 20px;
+  font-weight: bold;
+  color: #065f46;
+}
+
+/* ADICIONAR */
+.adicionar-despesa {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.adicionar-despesa a {
+  display: inline-block;
+  margin-right: 15px;
+  margin-top: 10px;
+  text-decoration: none;
+  background: #10b981;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.adicionar-despesa a:hover {
+  background: #059669;
+}
+
+/* RESUMO MENSAL */
+.resumo-mensal {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 40px;
+  
+}
+
+
+.resumo-mensal form {
+  margin: 15px 0;
+}
+
+.resumo-mensal input {
+  padding: 6px;
+  margin: 0 5px;
+  width: 70px;
+}
+
+.resumo-mensal button {
+  padding: 14px 21px;
+  background: #10b981;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+ 
+}
+
+.resumo-mensal button:hover {
+  background: #059669;
+}
+
+/* TABELAS */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th,
+table td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+table th {
+  background: #f9fafb;
+  font-size: 14px;
+  color: #374151;
+}
+
+table tr:hover {
+  background: #f3f4f6;
+}
+
+/* FOOTER */
+.extrato {
+  margin-top: 20px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* DESKTOP */
+.tabela-desktop table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela-desktop th,
+.tabela-desktop td {
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.acoes a {
+  margin-right: 8px;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.valor {
+  color: #3b82f6;
+}
+
+.descricao {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.infos {
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  font-size: 12px;
+}
+
+.card-despesa .acoes {
+  text-align: right;
+  margin-top: 6px;
+}
+
+.card-despesa .acoes a {
+  font-size: 18px;
+  margin-left: 8px;
+  text-decoration: none;
+}
+
+.extrato-container {
+    padding: 20px;
+}
+
+.titulo-detalhes {
+  text-align: start;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* LISTA */
+.extrato-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* CARD */
+.card-extrato {
+ 
+    background: #f4f6f9;
+    padding: 16px;
+    border-radius: 14px;
+    transition: 0.2s ease;
+}
+
+.card-extrato:hover {
+    background: #eef2f7;
+}
+
+/* TOPO */
+.linha-topo {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* DESCRIÇÃO */
+.descricao {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* INFO */
+.linha-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+.linha-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.acoes a,
+.acoes button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+/* SELECTS DOS ULTIMOS LANÇAMENTOS */
+.select-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.select-custom {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    padding: 10px 40px 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background-color: #fff;
+    font-size: 14px;
+    color: #1f2937;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+
+    /* Seta customizada */
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%236b7280' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M5.5 7.5l4.5 4.5 4.5-4.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+}
+
+.select-custom:hover {
+    border-color: #6366f1;
+}
+
+.select-custom:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.button-busca{
+  margin-top: 1rem;
+}
+
+
+.separador {
+    font-weight: 600;
+    color: #475569;
+}
+
+
+/* CORES */
+.entrada {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.saida {
+    color: #2979ff;
+    font-weight: bold;
+}
+
+/* ===== DESKTOP ===== */
+
+@media (min-width: 900px) {
+
+    .extrato-lista {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .card-extrato {
+        width: 100%;
+        max-width: 600px; /* controla o tamanho */
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+}
+
+/* MODAL */
+dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 25px 30px;
+  width: 25rem;
+  height: 10rem;
+  max-width: 90%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  font-family: Arial, sans-serif;
+
+  /* CENTRALIZAÇÃO REAL */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Fundo escuro atrás */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Conteúdo */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: center;
+ 
+}
+
+/* Título */
+.modal-content h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+/* Botões */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal-buttons button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-confirm {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-confirm:hover {
+  background: #c0392b;
+}
+
+.btn-close {
+  background: #bdc3c7;
+}
+
+.btn-close:hover {
+  background: #95a5a6;
+}
+
+
+/* RESPONSIVO */
+@media(max-width: 768px) {
+  .tabela-desktop {
+    display: none;
+  }
+
+  .cards-mobile {
+    display: block;
+  }
+}
+
+
+  .graficos {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap:5px;
+    margin: 2rem;
+  }
+
+    #graficoDespesas,
+#graficoEntradas {
+  width: 420px;
+}
+    .titulo-mes{
+    font-size: 26px;
+    font-weight: bold;
+  }
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .titulo-mes{
+    font-size: 17px;
+  }
+  nav {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .info-gastos {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  .graficos{
+    flex-direction: column;
+     align-items: center;
+  }
+
+}
