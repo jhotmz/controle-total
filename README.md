@@ -95,8 +95,3 @@ Uso de prepared statements para evitar SQL Injection
 - Criar versão mobile-first mais refinada
 - MVC
   
-
-👨‍💻 Autor
-
-Desenvolvido por Jonatas
-Programador PHP
